@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mg-renderer:assets/v1/lock.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "packages"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "packages": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "packageId",
+          "version",
+          "manifestSha256",
+          "files"
+        ],
+        "properties": {
+          "packageId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+            "type": "string"
+          },
+          "manifestSha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "files": {
+            "type": "object",
+            "patternProperties": {
+              "^(.*)$": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "sourceRepository": "https://github.com/ridtaikong-create/mg-assets",
+  "sourceCommit": "83d6e63fd5f96545370b49514e70a94ba85a0189",
+  "sourceReview": "Source artwork pending independent review",
+  "mapping": "Legacy parent frames carry translation/rotation only; image leaf scale/pivot mapped explicitly. Atlas rectangles remain source-local.",
+  "applied": [
+    "exact source file SHA-256",
+    "all declared layers and anchors",
+    "source animation rotation tracks",
+    "explicit three-quarter view"
+  ],
+  "gaps": [
+    "Unknown bone lengths retained as null; IK unavailable",
+    "Public distribution and formal art review pending",
+    "Separated kits missing calibrated assembly excluded from this consumer fixture",
+    "States, compatibleAssets, rendererCapabilities and limitations remain source metadata; no unsupported runtime capability inferred"
+  ],
+  "entries": [
+    "scene.park.autumn",
+    "char.male.olive.3q",
+    "char.female.terracotta.3q",
+    "prop.phone.blank",
+    "prop.bench.wood"
+  ]
+}

@@ -284,3 +284,10 @@ P0 尽早提供实验版机器可读资产 Schema，P1 冻结供独立 `mg-asset
 跨 GitHub 仓库安装与独立运行前置到 P1–P2。P1 在云端 Codex 的全新目录从固定 Git commit 安装 mg-renderer，读取独立 mg-assets 测试包，执行手写 JSON 并输出最小视频；P2 以横竖屏、中文字体/字幕和真实媒体扩大验证。消费测试记录两个仓库 URL、commit、安装命令、资产锁和实际视频。尚未建立的 mg-assets 需要创建或提供可访问仓库，先保留本地打包验证结果，跨仓库验收维持待执行。
 
 正式人物美术设置独立验收门槛，依据用户提供的新设定图检查比例、多视角一致性、面部细节、服装、关节变形和人物/场景风格统一。由设定图对照表、静态视图表、动作接触视频和人工审阅签核共同构成证据。几何角色的技术通过仅登记在技术验证项，正式角色美术状态保持待验收直至参考图及正式资源完成审阅。
+
+
+## 16. P1 实现落点
+
+P1 使用 packages/schema.ts 的 TypeBox 定义同时生成 TypeScript 类型和闭合 JSON Schema。compiler.ts 负责验证和不可变执行计划，core.ts 提供纯 evaluateFrame，math.ts 复用 gl-matrix，assets.ts 负责资源锁与实际文件验证，Composition.tsx 负责数据驱动绘制。发布为单一 SDK/CLI 包，独立 Git 消费已通过。
+
+资产协议 1.0.0 与 P1 执行范围见 [兼容协议](asset-contract-v1.md) 和 [P1 质量报告](p1-results.md)。原 P0 证据在固定提交上完成干净复现，P1 的正式人物美术继续独立验收。

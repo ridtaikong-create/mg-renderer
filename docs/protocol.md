@@ -309,3 +309,8 @@ composition 基础测试支持横屏 1280×720、30fps 和竖屏 1080×1920、30
 资产可包含参考设定的来源标识、artworkStatus 和审阅证据引用。测试角色标记 technical-fixture，正式人物通过多视角、比例、服装、细节及变形审阅后才能标记 art-approved。参考图与签核属于资产制作流程，不从输入文案推断。
 
 P1–P2 的消费验收使用 GitHub 固定 commit 或发布 tarball，测试包内路径均相对于包根。manifest、资源锁和 CLI 调用不能嵌入原工作区绝对路径。独立测试必须实际输出视频并核对文件内容及媒体参数。
+
+
+## 12. P1 可执行版本
+
+P1 资产交换格式与导演基础执行格式均为 1.0.0，机器可读文件分别位于 schemas/assets/v1 和 schemas/director/v1。本文前面的 0.1.0-draft.1 示例属于完整引擎设计草案，当前运行入口以发布 Schema 为准。必需资产字段、图层与锚点规范见 [资产兼容协议](asset-contract-v1.md)，实际 JSON 和能力边界见 [P1 报告](p1-results.md)。未支持的字段及动作保持严格报错。

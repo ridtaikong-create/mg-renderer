@@ -1,0 +1,1449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mg-renderer:director/v1/project.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "protocolVersion",
+    "projectId",
+    "composition",
+    "objects",
+    "tracks",
+    "events",
+    "actions",
+    "bindings",
+    "cameras",
+    "shots"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "projectId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "composition": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "durationFrames",
+        "background",
+        "safeArea"
+      ],
+      "properties": {
+        "width": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "height": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "fps": {
+          "minimum": 1,
+          "maximum": 120,
+          "type": "integer"
+        },
+        "durationFrames": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "background": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "safeArea": {
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "properties": {
+            "left": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "right": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "top": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "bottom": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "id",
+              "parentId",
+              "space",
+              "lifetime",
+              "transform",
+              "zIndex",
+              "opacity",
+              "visible",
+              "anchors",
+              "state",
+              "type",
+              "props"
+            ],
+            "properties": {
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "parentId": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "space": {
+                "anyOf": [
+                  {
+                    "const": "world",
+                    "type": "string"
+                  },
+                  {
+                    "const": "screen",
+                    "type": "string"
+                  }
+                ]
+              },
+              "lifetime": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "from": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "to": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                }
+              },
+              "transform": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "position",
+                  "scale",
+                  "rotation",
+                  "pivot"
+                ],
+                "properties": {
+                  "position": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "scale": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "rotation": {
+                    "type": "number"
+                  },
+                  "pivot": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              },
+              "zIndex": {
+                "type": "integer"
+              },
+              "opacity": {
+                "minimum": 0,
+                "maximum": 1,
+                "type": "number"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "anchors": {
+                "type": "array",
+                "items": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "boneId",
+                    "position",
+                    "rotation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "boneId": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "position": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "rotation": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "state": {
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "view": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "pose": {
+                    "type": "object",
+                    "patternProperties": {
+                      "^(.*)$": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "rotation"
+                        ],
+                        "properties": {
+                          "rotation": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "type": {
+                "const": "group",
+                "type": "string"
+              },
+              "props": {
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {}
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "id",
+              "parentId",
+              "space",
+              "lifetime",
+              "transform",
+              "zIndex",
+              "opacity",
+              "visible",
+              "anchors",
+              "state",
+              "type",
+              "props"
+            ],
+            "properties": {
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "parentId": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "space": {
+                "anyOf": [
+                  {
+                    "const": "world",
+                    "type": "string"
+                  },
+                  {
+                    "const": "screen",
+                    "type": "string"
+                  }
+                ]
+              },
+              "lifetime": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "from": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "to": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                }
+              },
+              "transform": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "position",
+                  "scale",
+                  "rotation",
+                  "pivot"
+                ],
+                "properties": {
+                  "position": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "scale": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "rotation": {
+                    "type": "number"
+                  },
+                  "pivot": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              },
+              "zIndex": {
+                "type": "integer"
+              },
+              "opacity": {
+                "minimum": 0,
+                "maximum": 1,
+                "type": "number"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "anchors": {
+                "type": "array",
+                "items": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "boneId",
+                    "position",
+                    "rotation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "boneId": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "position": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "rotation": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "state": {
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "view": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "pose": {
+                    "type": "object",
+                    "patternProperties": {
+                      "^(.*)$": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "rotation"
+                        ],
+                        "properties": {
+                          "rotation": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "type": {
+                "const": "rect",
+                "type": "string"
+              },
+              "props": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "width",
+                  "height",
+                  "fill",
+                  "radius"
+                ],
+                "properties": {
+                  "width": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "height": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "fill": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "radius": {
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "id",
+              "parentId",
+              "space",
+              "lifetime",
+              "transform",
+              "zIndex",
+              "opacity",
+              "visible",
+              "anchors",
+              "state",
+              "type",
+              "props"
+            ],
+            "properties": {
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "parentId": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "space": {
+                "anyOf": [
+                  {
+                    "const": "world",
+                    "type": "string"
+                  },
+                  {
+                    "const": "screen",
+                    "type": "string"
+                  }
+                ]
+              },
+              "lifetime": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "from": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "to": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                }
+              },
+              "transform": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "position",
+                  "scale",
+                  "rotation",
+                  "pivot"
+                ],
+                "properties": {
+                  "position": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "scale": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "rotation": {
+                    "type": "number"
+                  },
+                  "pivot": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              },
+              "zIndex": {
+                "type": "integer"
+              },
+              "opacity": {
+                "minimum": 0,
+                "maximum": 1,
+                "type": "number"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "anchors": {
+                "type": "array",
+                "items": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "boneId",
+                    "position",
+                    "rotation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "boneId": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "position": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "rotation": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "state": {
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "view": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "pose": {
+                    "type": "object",
+                    "patternProperties": {
+                      "^(.*)$": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "rotation"
+                        ],
+                        "properties": {
+                          "rotation": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "type": {
+                "const": "asset",
+                "type": "string"
+              },
+              "props": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "packageId",
+                  "entryId"
+                ],
+                "properties": {
+                  "packageId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "entryId": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "id",
+              "parentId",
+              "space",
+              "lifetime",
+              "transform",
+              "zIndex",
+              "opacity",
+              "visible",
+              "anchors",
+              "state",
+              "type",
+              "props"
+            ],
+            "properties": {
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "parentId": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "space": {
+                "anyOf": [
+                  {
+                    "const": "world",
+                    "type": "string"
+                  },
+                  {
+                    "const": "screen",
+                    "type": "string"
+                  }
+                ]
+              },
+              "lifetime": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "from": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "to": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                }
+              },
+              "transform": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "position",
+                  "scale",
+                  "rotation",
+                  "pivot"
+                ],
+                "properties": {
+                  "position": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "scale": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "rotation": {
+                    "type": "number"
+                  },
+                  "pivot": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              },
+              "zIndex": {
+                "type": "integer"
+              },
+              "opacity": {
+                "minimum": 0,
+                "maximum": 1,
+                "type": "number"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "anchors": {
+                "type": "array",
+                "items": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "boneId",
+                    "position",
+                    "rotation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "boneId": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "position": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "rotation": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "state": {
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "view": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "pose": {
+                    "type": "object",
+                    "patternProperties": {
+                      "^(.*)$": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "rotation"
+                        ],
+                        "properties": {
+                          "rotation": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "type": {
+                "const": "text",
+                "type": "string"
+              },
+              "props": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "text",
+                  "fontFile",
+                  "fontPackage",
+                  "fontSize",
+                  "fill",
+                  "maxWidth",
+                  "align"
+                ],
+                "properties": {
+                  "text": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "fontFile": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "fontPackage": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "fontSize": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "fill": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxWidth": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "align": {
+                    "anyOf": [
+                      {
+                        "const": "start",
+                        "type": "string"
+                      },
+                      {
+                        "const": "middle",
+                        "type": "string"
+                      },
+                      {
+                        "const": "end",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "target",
+          "keyframes"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "target": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "kind",
+              "id",
+              "path"
+            ],
+            "properties": {
+              "kind": {
+                "anyOf": [
+                  {
+                    "const": "object",
+                    "type": "string"
+                  },
+                  {
+                    "const": "camera",
+                    "type": "string"
+                  }
+                ]
+              },
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "path": {
+                "pattern": "^/",
+                "type": "string"
+              }
+            }
+          },
+          "keyframes": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "frame",
+                "value",
+                "easing"
+              ],
+              "properties": {
+                "frame": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "easing": {
+                  "anyOf": [
+                    {
+                      "const": "linear",
+                      "type": "string"
+                    },
+                    {
+                      "const": "step",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "frame",
+          "objectId",
+          "path",
+          "value"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "frame": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "objectId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "path": {
+            "const": "/state/view",
+            "type": "string"
+          },
+          "value": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "objectId",
+          "actionId",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "objectId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "actionId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "from": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "to": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "source",
+          "target",
+          "from",
+          "to",
+          "entry",
+          "offset"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "kind": {
+            "const": "attach",
+            "type": "string"
+          },
+          "source": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "objectId",
+              "anchor"
+            ],
+            "properties": {
+              "objectId": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "anchor": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "target": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "objectId",
+              "anchor"
+            ],
+            "properties": {
+              "objectId": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "anchor": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "from": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "to": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "entry": {
+            "const": "snap",
+            "type": "string"
+          },
+          "offset": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "position",
+              "scale",
+              "rotation",
+              "pivot"
+            ],
+            "properties": {
+              "position": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              },
+              "scale": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              },
+              "rotation": {
+                "type": "number"
+              },
+              "pivot": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cameras": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "center",
+          "zoom",
+          "rotation"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "center": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          },
+          "zoom": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "rotation": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "shots": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to",
+          "cameraId"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "from": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "to": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cameraId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "protocolVersion": "1.0.0",
+  "projectId": "independent-github-consumer",
+  "composition": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationFrames": 120,
+    "background": "#f1e7d6",
+    "safeArea": {
+      "left": 80,
+      "right": 80,
+      "top": 120,
+      "bottom": 180
+    }
+  },
+  "objects": [
+    {
+      "id": "background",
+      "type": "asset",
+      "parentId": null,
+      "space": "world",
+      "lifetime": {
+        "from": 0,
+        "to": 120
+      },
+      "transform": {
+        "position": {
+          "x": -1165.7598299681192,
+          "y": 0
+        },
+        "scale": {
+          "x": 2.0403825717322,
+          "y": 2.0403825717322
+        },
+        "rotation": 0,
+        "pivot": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "zIndex": 0,
+      "opacity": 1,
+      "visible": true,
+      "anchors": [],
+      "state": {
+        "view": "three-quarter"
+      },
+      "props": {
+        "packageId": "mg-assets-exchange",
+        "entryId": "scene.park.autumn"
+      }
+    },
+    {
+      "id": "actor",
+      "type": "asset",
+      "parentId": null,
+      "space": "world",
+      "lifetime": {
+        "from": 0,
+        "to": 120
+      },
+      "transform": {
+        "position": {
+          "x": 45,
+          "y": 450
+        },
+        "scale": {
+          "x": 1.3,
+          "y": 1.3
+        },
+        "rotation": 0,
+        "pivot": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "zIndex": 10,
+      "opacity": 1,
+      "visible": true,
+      "anchors": [],
+      "state": {
+        "view": "three-quarter"
+      },
+      "props": {
+        "packageId": "mg-assets-exchange",
+        "entryId": "char.male.olive.3q"
+      }
+    },
+    {
+      "id": "phone",
+      "type": "asset",
+      "parentId": null,
+      "space": "world",
+      "lifetime": {
+        "from": 0,
+        "to": 120
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotation": 0,
+        "pivot": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "zIndex": 20,
+      "opacity": 1,
+      "visible": true,
+      "anchors": [],
+      "state": {
+        "view": "three-quarter"
+      },
+      "props": {
+        "packageId": "mg-assets-exchange",
+        "entryId": "prop.phone.blank"
+      }
+    },
+    {
+      "id": "surface",
+      "type": "rect",
+      "parentId": null,
+      "space": "world",
+      "lifetime": {
+        "from": 0,
+        "to": 120
+      },
+      "transform": {
+        "position": {
+          "x": 600,
+          "y": 1290
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotation": 0,
+        "pivot": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "zIndex": 5,
+      "opacity": 1,
+      "visible": true,
+      "anchors": [
+        {
+          "id": "rest",
+          "boneId": null,
+          "position": {
+            "x": 150,
+            "y": 0
+          },
+          "rotation": 0
+        }
+      ],
+      "state": {},
+      "props": {
+        "width": 300,
+        "height": 26,
+        "fill": "#a77b59",
+        "radius": 8
+      }
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "parentId": null,
+      "space": "screen",
+      "lifetime": {
+        "from": 0,
+        "to": 120
+      },
+      "transform": {
+        "position": {
+          "x": 540,
+          "y": 200
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotation": 0,
+        "pivot": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "zIndex": 100,
+      "opacity": 1,
+      "visible": true,
+      "anchors": [],
+      "state": {},
+      "props": {
+        "text": "人物锚点",
+        "fontFile": "font",
+        "fontPackage": "renderer-test-art",
+        "fontSize": 42,
+        "fill": "#493c31",
+        "maxWidth": 900,
+        "align": "middle"
+      }
+    }
+  ],
+  "tracks": [],
+  "events": [],
+  "actions": [
+    {
+      "id": "source-action",
+      "objectId": "actor",
+      "actionId": "source-arm-study",
+      "from": 0,
+      "to": 72
+    }
+  ],
+  "bindings": [
+    {
+      "id": "held",
+      "kind": "attach",
+      "source": {
+        "objectId": "phone",
+        "anchor": "hand-grip"
+      },
+      "target": {
+        "objectId": "actor",
+        "anchor": "phone-grip"
+      },
+      "from": 0,
+      "to": 120,
+      "entry": "snap",
+      "offset": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": {
+          "x": 0.18,
+          "y": 0.18
+        },
+        "rotation": 0,
+        "pivot": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "id": "camera",
+      "center": {
+        "x": 540,
+        "y": 960
+      },
+      "zoom": 1,
+      "rotation": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "whole",
+      "from": 0,
+      "to": 120,
+      "cameraId": "camera"
+    }
+  ]
+}

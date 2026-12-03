@@ -1,0 +1,15 @@
+{
+  "sourceRuntimeCommit": "c9c7f7143a4f9561728b537f050eab734a5108a9",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "systemFfmpegForProbeAndDecode": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "encodingBackend": "@remotion/renderer 4.0.548 bundled compositor",
+  "producerDependencyLockSha256": "08c767463e6780b8eddec97a496d2b8fa477b6159eff1ea2b2547436637ce4ba",
+  "p0Compatibility": {
+    "validate": "passed",
+    "sourceHashEnumeration": "passed",
+    "sourceFiles": 20
+  },
+  "schemaVersion": "1.0.0"
+}

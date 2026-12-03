@@ -1,0 +1,35 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {transformIdentity} from '../packages/math.js';
+import type {DirectorDocument} from '../packages/schema.js';
+const sourcePack=process.argv[2]??'.cache/mg-assets-pack';
+const exampleLock=JSON.parse(await readFile('examples/asset-pack.lock.json','utf8'));
+const externalLock=JSON.parse(await readFile(sourcePack+'/assets.lock.json','utf8'));
+await mkdir('artifacts/p1-input',{recursive:true});
+await writeFile('artifacts/p1-input/assets.lock.json',JSON.stringify({formatVersion:'1.0.0',packages:[...exampleLock.packages,...externalLock.packages]},null,2)+'\n');
+for(const name of ['a','b']) {
+  const document:DirectorDocument=JSON.parse(await readFile('examples/p1/'+name+'.json','utf8'));
+  const background=document.objects.find((item)=>item.id==='background')!;
+  if(background.type!=='asset') throw new Error('Fixture background missing');
+  background.props={packageId:'mg-assets-exchange',entryId:'scene.park.autumn'};
+  background.state.view='three-quarter';
+  const scale=1920/941;
+  background.transform.scale={x:scale,y:scale};
+  background.transform.position={x:(1080-1672*scale)/2,y:0};
+  await writeFile('artifacts/p1-input/'+name+'.json',JSON.stringify(document,null,2)+'\n');
+}
+const document:DirectorDocument=JSON.parse(await readFile('artifacts/p1-input/a.json','utf8'));
+document.projectId='external-illustrated-read';
+const actor=document.objects.find((item)=>item.id==='actor')!;
+if(actor.type!=='asset') throw new Error('Fixture actor missing');
+actor.props={packageId:'mg-assets-exchange',entryId:'char.male.olive.3q'};
+actor.state={view:'three-quarter'};
+actor.transform={...transformIdentity(),position:{x:45,y:450},scale:{x:1.3,y:1.3}};
+document.objects.find((item)=>item.id==='caption')!.transform.position={x:540,y:200};
+document.tracks=[];
+document.actions=[{id:'source-action',objectId:'actor',actionId:'source-arm-study',from:0,to:72}];
+const phone=document.objects.find((item)=>item.id==='phone')!;
+if(phone.type!=='asset') throw new Error('Fixture phone missing');
+phone.props={packageId:'mg-assets-exchange',entryId:'prop.phone.blank'};phone.state={view:'three-quarter'};
+document.bindings[0].source.anchor='hand-grip';document.bindings[0].target.anchor='phone-grip';
+document.bindings[0].offset.scale={x:0.18,y:0.18};
+await writeFile('artifacts/p1-input/illustrated.json',JSON.stringify(document,null,2)+'\n');

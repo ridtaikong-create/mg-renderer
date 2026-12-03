@@ -1,0 +1,8 @@
+{
+  "extends":"./tsconfig.json",
+  "compilerOptions":{
+    "module":"NodeNext","moduleResolution":"NodeNext","rootDir":"packages","outDir":"dist",
+    "noEmit":false,"declaration":true
+  },
+  "include":["packages/**/*.ts","packages/**/*.tsx"]
+}
