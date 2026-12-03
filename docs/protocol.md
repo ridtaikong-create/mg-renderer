@@ -296,3 +296,16 @@ subtitle 条目包含 `id`、`from`、`to`、`text`、`style` 和 `position`。s
 输出配置与导演内容分开，作为 CLI/SDK 的 RenderJob 参数。必要项为 container、videoCodec、pixelFormat、audioCodec、sampleRate、frameRange、outputPath 和 renderProfile。profile 包含 browser/encoder 版本、字体和颜色设置、worker 并发及调试选项。profile 不能改变导演文档中的布局、fps 或项目时长。需要变更画幅或 fps 时先生成一份显式修改后的导演文档。
 
 RenderResult 包含 success、输出文件及哈希、实际帧数/区间、音轨信息、诊断、来源清单与耗时。完成标志在编码成功、文件探测和产物校验完成后写入。失败返回已完成中间帧与可重试范围，并以整个作业失败状态结束。
+
+
+## 11. 前置资产 Schema 与双画幅契约
+
+资产协议交付提前到 P0–P1。P0 提供机器可读实验 Schema 及可验证样例，P1 完成首个冻结版本和独立 mg-assets 消费者测试。Schema 至少覆盖 manifest、文件与图层、骨架、锚点、坐标、人物视图、动作兼容性、资源版本锁。结构校验之外，必须检查骨骼环、图层/骨骼/锚点引用、视图覆盖、动作 rig/version 兼容性及锁与 manifest 的一致性。
+
+坐标元数据明确设计像素、x 右/y 下、顺时针角度、pivot 和 viewBox。图层必须声明局部变换、父骨骼及绘制顺序。骨骼必须声明 rigId/rigVersion、父关节、bind pose 和长度；动作必须声明兼容 rig ID 与版本、作用关节、fps/duration 及 root motion 策略。人物视图必须显式区分 front、left、right、back，缺失视图不得用未声明的镜像补齐。锁文件覆盖 manifest 自身及实际资源文件的 SHA-256。
+
+composition 基础测试支持横屏 1280×720、30fps 和竖屏 1080×1920、30fps。安全区作为显式屏幕坐标矩形或 inset 数据进入画面配置，字幕锚点、最大行宽和中文字体必须经过画幅校验。安全区由具体项目提供，P0 测试值只作为可调夹具参数。改变画幅时使用对应导演数据，裁切策略和字幕位置保留在可追踪输入中。
+
+资产可包含参考设定的来源标识、artworkStatus 和审阅证据引用。测试角色标记 technical-fixture，正式人物通过多视角、比例、服装、细节及变形审阅后才能标记 art-approved。参考图与签核属于资产制作流程，不从输入文案推断。
+
+P1–P2 的消费验收使用 GitHub 固定 commit 或发布 tarball，测试包内路径均相对于包根。manifest、资源锁和 CLI 调用不能嵌入原工作区绝对路径。独立测试必须实际输出视频并核对文件内容及媒体参数。
