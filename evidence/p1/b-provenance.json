@@ -1,0 +1,47 @@
+{
+  "engineVersion": "0.1.0",
+  "engineHashes": {
+    "Composition.js": "6f3824034db1afa9577a1849fbacf2231ae04c803db97c10ca7222ef8ebeb1f5",
+    "assets.js": "ece66662c2068fb665278973c79d1a844cf4efabac81f91ec840853891841afa",
+    "cli.js": "2b57157e36c90e17930073ecedabb2c32895d644f8fb96c339663797a13a16df",
+    "compiler.js": "aa9737a6a5f37b5f694ce937b2be22926ae2838a356fa67ceb9c51619b6647d7",
+    "core.js": "3fbc410f917bf3bd00c0220d4a92e04237fde6d17b882d2e9d45dc2cc653f31a",
+    "errors.js": "d44a290e23a2da7288e78fdb1a82040e6187ec59111818769b478d51a549792f",
+    "graph.js": "8555a3e095f5ea7e242ae8d34c398cc2dce20c5db7e04a53b39588a2951ce4e9",
+    "index.js": "8475b71e80410a382437baa49a70511b58c2f1e6a22cd9f9e3342f8aa55b5047",
+    "legacy-assets.js": "bcba99649c9159f023157db0e24dda30371687d918582f0f198e11d213de9e54",
+    "math.js": "fe00ad81db3c4ceae842768bcb44e350fab9050ba85f4c2d09719b3ded14320f",
+    "renderer.js": "1b0df6a2fc0889698f19e688cffe14c90c7c6485c1a8c51be28ef0e288186aac",
+    "schema.js": "4fd2fd9144777c3d59a2a77b1fa5e008ee5375ec5ad8d7f8c30bdab1200fac1b"
+  },
+  "node": "v24.22.3",
+  "protocolVersion": "1.0.0",
+  "documentSha256": "c65781fc6486893dc6193fce8ee8e4b53e8e003372eccbfe0608e9c7c3651123",
+  "assetLockSha256": "29c42765f472edfc96f184a33a7b4bb348934bdc36c9ed0f8c78c7eb25253734",
+  "packages": [
+    {
+      "packageId": "renderer-test-art",
+      "version": "1.0.0",
+      "manifestSha256": "932d5b8aba53370931592a8131223acdaf390eb51ac5f2a0e5a1446c7c003af7"
+    },
+    {
+      "packageId": "mg-assets-exchange",
+      "version": "0.1.0",
+      "manifestSha256": "8e7b7e70df3d75f9063c19b9de11a3c9e1ad75e4bce912f825dc9a4167c22561"
+    }
+  ],
+  "composition": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationFrames": 120,
+    "background": "#f1e7d6",
+    "safeArea": {
+      "left": 80,
+      "right": 80,
+      "top": 120,
+      "bottom": 180
+    }
+  },
+  "videoSha256": "aee59973c9cf2e9b22500ef5d1111fc5a23cc888765fe2e07f85e29a8f8b71a2"
+}

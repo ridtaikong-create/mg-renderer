@@ -14,8 +14,8 @@ export const digest = (data: Buffer | string) => createHash('sha256').update(dat
 export async function collectSourceHashes() {
   const files = ['.node-version', 'package.json', 'package-lock.json', 'tsconfig.json'];
   for (const directory of ['p0', 'schemas', 'fixtures', 'public/test-art']) {
-    const names = await readdir(directory);
-    files.push(...names.filter((name) => !name.endsWith('.md')).map((name) => `${directory}/${name}`));
+    const entries = await readdir(directory, {withFileTypes: true});
+    files.push(...entries.filter((entry) => entry.isFile() && !entry.name.endsWith('.md')).map((entry) => `${directory}/${entry.name}`));
   }
   const entries = await Promise.all(files.sort().map(async (file) => [file, digest(await readFile(file))]));
   return Object.fromEntries(entries);

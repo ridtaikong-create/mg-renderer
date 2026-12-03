@@ -6,6 +6,7 @@ import {compile} from '../packages/compiler.js';
 import {evaluateFrame,sample} from '../packages/core.js';
 import {loadAssetPack,assertManifest} from '../packages/assets.js';
 import {matrix,point,transformIdentity} from '../packages/math.js';
+import {schemas} from '../packages/schema.js';
 import type {DirectorDocument,Manifest} from '../packages/schema.js';
 const a:DirectorDocument=JSON.parse(await readFile('examples/p1/a.json','utf8'));
 const b:DirectorDocument=JSON.parse(await readFile('examples/p1/b.json','utf8'));
@@ -15,6 +16,10 @@ const catalog={[pack.manifest.packageId]:pack.manifest};
 const tests:{name:string;status:string}[]=[];
 function test(name:string,run:()=>void) {run();tests.push({name,status:'passed'});}
 const plan=compile(a,catalog);
+for(const [file,definition] of Object.entries(schemas)) {
+ const published=JSON.parse(await readFile('schemas/'+file,'utf8'));delete published.$schema;delete published.$id;
+ test('published Schema matches typed source '+file,()=>assert.deepEqual(published,JSON.parse(JSON.stringify(definition))));
+}
 test('schema accepts explicit manual A/B documents',()=>{compile(b,catalog);});
 test('closed schema rejects unknown commands',()=>{assert.throws(()=>compile({...a,unsupportedCommand:true},catalog),/additionalProperties/);});
 test('frozen plan survives caller mutation',()=>{

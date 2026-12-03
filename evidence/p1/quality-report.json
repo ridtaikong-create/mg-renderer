@@ -1,0 +1,199 @@
+{
+  "status": "passed",
+  "stage": "P1",
+  "core": {
+    "status": "passed",
+    "count": 30,
+    "tests": [
+      {
+        "name": "published Schema matches typed source assets/v1/manifest.schema.json",
+        "status": "passed"
+      },
+      {
+        "name": "published Schema matches typed source assets/v1/lock.schema.json",
+        "status": "passed"
+      },
+      {
+        "name": "published Schema matches typed source director/v1/project.schema.json",
+        "status": "passed"
+      },
+      {
+        "name": "schema accepts explicit manual A/B documents",
+        "status": "passed"
+      },
+      {
+        "name": "closed schema rejects unknown commands",
+        "status": "passed"
+      },
+      {
+        "name": "frozen plan survives caller mutation",
+        "status": "passed"
+      },
+      {
+        "name": "timeline linear, step, before and after boundary",
+        "status": "passed"
+      },
+      {
+        "name": "parent rotation, scale and opacity propagate",
+        "status": "passed"
+      },
+      {
+        "name": "camera applies world inverse and leaves screen text stable",
+        "status": "passed"
+      },
+      {
+        "name": "binding grip positions match while articulated arm moves",
+        "status": "passed"
+      },
+      {
+        "name": "asset action really changes the articulated pose",
+        "status": "passed"
+      },
+      {
+        "name": "view event changes visible layer set at exact boundary",
+        "status": "passed"
+      },
+      {
+        "name": "lifecycle half-open interval controls visibility",
+        "status": "passed"
+      },
+      {
+        "name": "rejects parent cycle",
+        "status": "passed"
+      },
+      {
+        "name": "rejects missing parent",
+        "status": "passed"
+      },
+      {
+        "name": "rejects missing anchor",
+        "status": "passed"
+      },
+      {
+        "name": "rejects binding cycle",
+        "status": "passed"
+      },
+      {
+        "name": "rejects two owners",
+        "status": "passed"
+      },
+      {
+        "name": "rejects duplicate ID",
+        "status": "passed"
+      },
+      {
+        "name": "rejects unsupported track",
+        "status": "passed"
+      },
+      {
+        "name": "rejects overlapping shot",
+        "status": "passed"
+      },
+      {
+        "name": "rejects zero-crossing scale",
+        "status": "passed"
+      },
+      {
+        "name": "rejects unknown view",
+        "status": "passed"
+      },
+      {
+        "name": "manifest rejects incompatible rig action",
+        "status": "passed"
+      },
+      {
+        "name": "manifest rejects bone and layer reference errors",
+        "status": "passed"
+      },
+      {
+        "name": "manual-a deterministic random seek and reordered object declarations",
+        "status": "passed"
+      },
+      {
+        "name": "manual-b deterministic random seek and reordered object declarations",
+        "status": "passed"
+      },
+      {
+        "name": "all object IDs can be replaced without changing evaluation rules",
+        "status": "passed"
+      },
+      {
+        "name": "actual image dimensions must match manifest",
+        "status": "passed"
+      },
+      {
+        "name": "resource corruption fails before rendering",
+        "status": "passed"
+      }
+    ],
+    "deterministicFrameComparisons": 960
+  },
+  "cases": [
+    {
+      "name": "a",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "frames": 120,
+      "durationSeconds": 4,
+      "decodedMeanError": 2.0597752700617282,
+      "engineHashesMatch": true,
+      "videoSha256": "6dad7849c26f0d5a00ec2587bcb47ef79c6238b1536576fa6353800aeee10fd9"
+    },
+    {
+      "name": "b",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "frames": 120,
+      "durationSeconds": 4,
+      "decodedMeanError": 1.726635641718107,
+      "engineHashesMatch": true,
+      "videoSha256": "aee59973c9cf2e9b22500ef5d1111fc5a23cc888765fe2e07f85e29a8f8b71a2"
+    },
+    {
+      "name": "landscape",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 120,
+      "durationSeconds": 4,
+      "decodedMeanError": 2.193537326388889,
+      "engineHashesMatch": true,
+      "videoSha256": "d24b245efe00b63cf40cab6fb332fff928bc58b2b1a7c639f1ac49da8de1714b"
+    },
+    {
+      "name": "illustrated",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "frames": 120,
+      "durationSeconds": 4,
+      "decodedMeanError": 2.172672968106996,
+      "engineHashesMatch": true,
+      "videoSha256": "5972c237ea9e155d3e33b36a71bfc32d98a9bc3afd0dd2646ae2cace8807c893"
+    }
+  ],
+  "visualChecks": {
+    "sameBackgroundObject": true,
+    "matchedCameraUnchangedBackgroundPixels": 0,
+    "matchedCameraChangedLayoutPixels": 127907,
+    "headViewChangedPixels": 18986,
+    "parallelRepeatPixelMatches": 2,
+    "actualAssetSource": "ridtaikong-create/mg-assets@83d6e63fd5f96545370b49514e70a94ba85a0189"
+  },
+  "formalArt": {
+    "status": "pending",
+    "observedGaps": [
+      "mg-assets illustrated shoulders, elbows and knees have visible assembly seams",
+      "Source grip is wrist-adjacent; natural grasp is pending calibration",
+      "Technical fixture front/left/back is for view execution tests only"
+    ],
+    "approved": false
+  },
+  "limits": [
+    "P1 linear/step numeric tracks; exact fps/duration clips",
+    "Snap binding only; complete pickup/release and IK remain P3",
+    "No P2–P5 implementation claimed"
+  ]
+}
