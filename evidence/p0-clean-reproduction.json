@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "sourceCommit": "41c4b4d58a91b735242069ef77d74a799600a6d3",
+  "cleanGitClone": true,
+  "frozenInstall": "npm ci",
+  "sourceHashesMatch": true,
+  "sourceFileCount": 20,
+  "node": "v24.22.3",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "coreValidation": {
+    "status": "passed",
+    "checks": [
+      "manifest-schema",
+      "lock-schema",
+      "asset-hashes-and-lock",
+      "reject-unknown-fields",
+      "reject-incompatible-action",
+      "reject-bone-cycle",
+      "reject-missing-view-layer",
+      "technical-fixture-cannot-pass-art-review"
+    ],
+    "frameChecks": [
+      {
+        "profile": "landscape",
+        "frames": 120,
+        "evaluationComparisons": 240,
+        "maximumContactError": 0
+      },
+      {
+        "profile": "portrait",
+        "frames": 120,
+        "evaluationComparisons": 240,
+        "maximumContactError": 0
+      }
+    ],
+    "assetSchemaStatus": "experimental",
+    "formalArtStatus": "pending-reference-and-artwork"
+  },
+  "videos": [
+    {
+      "profile": "landscape",
+      "framesCompared": 120,
+      "decodedFramesIdentical": true,
+      "originalSha256": "bb7c0f47c91ef008d630f42937b068e9e0621771d9c7295ead98b47727f40de6",
+      "cleanSha256": "bb7c0f47c91ef008d630f42937b068e9e0621771d9c7295ead98b47727f40de6",
+      "mp4BytesIdentical": true
+    },
+    {
+      "profile": "portrait",
+      "framesCompared": 120,
+      "decodedFramesIdentical": true,
+      "originalSha256": "ee02fe8f55854393b71fe9d78ecd1471a66b2ad96a6eb1b8b6859ed46468f62f",
+      "cleanSha256": "ee02fe8f55854393b71fe9d78ecd1471a66b2ad96a6eb1b8b6859ed46468f62f",
+      "mp4BytesIdentical": true
+    }
+  ],
+  "remainingP0Decision": "SVG rig + Lottie selected; Rive adapter deferred as optional research, no dependency on it",
+  "formalArtStatus": "pending mg-assets artwork review"
+}

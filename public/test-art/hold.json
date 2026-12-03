@@ -1,0 +1,14 @@
+{
+  "rigId": "p0-arm",
+  "rigVersion": "1.0.0",
+  "frames": [
+    {
+      "frame": 0,
+      "rotation": 0
+    },
+    {
+      "frame": 119,
+      "rotation": 0
+    }
+  ]
+}

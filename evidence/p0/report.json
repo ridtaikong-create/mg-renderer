@@ -1,0 +1,222 @@
+{
+  "status": "passed",
+  "stage": "P0",
+  "environment": {
+    "node": "v24.22.3",
+    "remotion": "4.0.548",
+    "react": "19.3.1",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "commit": "f3be442553f3edd60bb5b7b45415f72118ed493e",
+    "sourceState": "P0 working tree; exact source hashes captured before rendering",
+    "sourceHashes": {
+      ".node-version": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+      "fixtures/assets.lock.json": "25e8dde9b57920e8d59532e64a50987fbdd3e34f367276a85491f93af21ccaa9",
+      "fixtures/p0-landscape.json": "a533b2e2a98c9fd3d6a90e52f9a85631d539d9bcd660bf285c52a8f0374cecb7",
+      "fixtures/p0-portrait.json": "8a805a72a6b5a1562149c48946481f8f7e4e3a2a123849a230588218b4745c4f",
+      "p0/Composition.tsx": "652c1665bcee2daa143eaf7eff73e909e73eb15bb27b1f69098a67199554049b",
+      "p0/model.ts": "4d777b9f995109f50ab100ca2ec556c403dc969fb9019212437e3746fdc78c29",
+      "p0/render.ts": "8f5d2ed5c921bedcfd3838f56b126248acc96c5c8834130896ce2437e36bc06c",
+      "p0/validate.ts": "33e2ad87c556d550553f25ed6593296e55f81603bed163bc6d03db06c3926cc1",
+      "p0/verify.ts": "6918e7e82b79d5fa3512ac6e31aa45d77e510e72ecbc5fc4a80768fb63a30ec0",
+      "package-lock.json": "1bc0fc7e0fad335d3db09842c0ac0f787c9a731818b0d33eeaa98ec3895010a1",
+      "package.json": "6d4180e412f458da340ddb086933b5804c4841e62da2e0281eefedd6a528b98b",
+      "public/test-art/FONT-LICENSE.txt": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+      "public/test-art/hold.json": "2a43c0cccaad5d7fe75b743a5f1cab1666001814277261fdfc65cac6c0db370f",
+      "public/test-art/manifest.json": "da5a17bac491f6ba78fe9a1c184c3bca717e3bc4937bce6ed5bd360b7446c038",
+      "public/test-art/noto-sc-subset.otf": "db70a2b933f601c644d74ec578f0b595df8b83e68469a38c0a687cfb3ae9e763",
+      "public/test-art/orbit.json": "b8367629e86caf80a2808c0fc0bfaa90191890149afe900cab49dd71903b05e8",
+      "public/test-art/person.svg": "f236a219a8a16d349958dff40d0f553eb5158bb9abf417895dd1ae9635410f9e",
+      "schemas/asset-lock.schema.json": "d9e85c00b9706fbb7b0f79788153f80fa106f98a07bf1c628cafabcb51fdb6b5",
+      "schemas/asset-manifest.schema.json": "5f49a17d39cd7b091c85a5550ba1ba32e7a5e9acff0db03ef272f59983799fa1",
+      "tsconfig.json": "33b8e1252c350f6581417a69d993aa35586a3fa5e51c5567b5bde7a4441b3f1e"
+    },
+    "workerConcurrency": 2,
+    "fontReadinessChecks": 22,
+    "renderedAt": "2026-12-03T08:14:45.033Z"
+  },
+  "core": {
+    "status": "passed",
+    "checks": [
+      "manifest-schema",
+      "lock-schema",
+      "asset-hashes-and-lock",
+      "reject-unknown-fields",
+      "reject-incompatible-action",
+      "reject-bone-cycle",
+      "reject-missing-view-layer",
+      "technical-fixture-cannot-pass-art-review"
+    ],
+    "frameChecks": [
+      {
+        "profile": "landscape",
+        "frames": 120,
+        "evaluationComparisons": 240,
+        "maximumContactError": 0
+      },
+      {
+        "profile": "portrait",
+        "frames": 120,
+        "evaluationComparisons": 240,
+        "maximumContactError": 0
+      }
+    ],
+    "assetSchemaStatus": "experimental",
+    "formalArtStatus": "pending-reference-and-artwork"
+  },
+  "results": [
+    {
+      "profile": "landscape",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 120,
+      "durationSeconds": 4,
+      "parallelRepeatPixelMatches": 2,
+      "decodedVideoFrameComparisons": 3,
+      "svgLottieAndContactChecks": [
+        {
+          "frame": 0,
+          "svgCentroid": 102.5,
+          "lottieCentroid": 1122.0177865612648,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 30,
+          "svgCentroid": 142.87154696132598,
+          "lottieCentroid": 1141.9960552268244,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 60,
+          "svgCentroid": 183.12845303867402,
+          "lottieCentroid": 1161.86836935167,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 79,
+          "svgCentroid": 208.77900552486187,
+          "lottieCentroid": 1174.3061630218688,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 80,
+          "svgCentroid": 210.04545454545453,
+          "lottieCentroid": 1175.0177865612648,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 90,
+          "svgCentroid": 223.45798898071627,
+          "lottieCentroid": 1181.7663366336633,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 119,
+          "svgCentroid": 262.5,
+          "lottieCentroid": 1200.9585798816568,
+          "visibleGrip": true,
+          "screenClip": true
+        }
+      ],
+      "safeTextLayout": "enforced-in-browser-after-pinned-font-load"
+    },
+    {
+      "profile": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "frames": 120,
+      "durationSeconds": 4,
+      "parallelRepeatPixelMatches": 2,
+      "decodedVideoFrameComparisons": 3,
+      "svgLottieAndContactChecks": [
+        {
+          "frame": 0,
+          "svgCentroid": 134.5,
+          "lottieCentroid": 890.0177865612649,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 30,
+          "svgCentroid": 174.87154696132598,
+          "lottieCentroid": 909.9960552268244,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 60,
+          "svgCentroid": 215.12845303867402,
+          "lottieCentroid": 929.8683693516699,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 79,
+          "svgCentroid": 240.77900552486187,
+          "lottieCentroid": 942.3061630218688,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 80,
+          "svgCentroid": 242.04545454545453,
+          "lottieCentroid": 943.0177865612649,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 90,
+          "svgCentroid": 255.5,
+          "lottieCentroid": 949.7663366336634,
+          "visibleGrip": true,
+          "screenClip": true
+        },
+        {
+          "frame": 119,
+          "svgCentroid": 294.5,
+          "lottieCentroid": 968.9585798816568,
+          "visibleGrip": true,
+          "screenClip": true
+        }
+      ],
+      "safeTextLayout": "enforced-in-browser-after-pinned-font-load"
+    }
+  ],
+  "sourceHashes": {
+    ".node-version": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+    "fixtures/assets.lock.json": "25e8dde9b57920e8d59532e64a50987fbdd3e34f367276a85491f93af21ccaa9",
+    "fixtures/p0-landscape.json": "a533b2e2a98c9fd3d6a90e52f9a85631d539d9bcd660bf285c52a8f0374cecb7",
+    "fixtures/p0-portrait.json": "8a805a72a6b5a1562149c48946481f8f7e4e3a2a123849a230588218b4745c4f",
+    "p0/Composition.tsx": "652c1665bcee2daa143eaf7eff73e909e73eb15bb27b1f69098a67199554049b",
+    "p0/model.ts": "4d777b9f995109f50ab100ca2ec556c403dc969fb9019212437e3746fdc78c29",
+    "p0/render.ts": "8f5d2ed5c921bedcfd3838f56b126248acc96c5c8834130896ce2437e36bc06c",
+    "p0/validate.ts": "33e2ad87c556d550553f25ed6593296e55f81603bed163bc6d03db06c3926cc1",
+    "p0/verify.ts": "6918e7e82b79d5fa3512ac6e31aa45d77e510e72ecbc5fc4a80768fb63a30ec0",
+    "package-lock.json": "1bc0fc7e0fad335d3db09842c0ac0f787c9a731818b0d33eeaa98ec3895010a1",
+    "package.json": "6d4180e412f458da340ddb086933b5804c4841e62da2e0281eefedd6a528b98b",
+    "public/test-art/FONT-LICENSE.txt": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+    "public/test-art/hold.json": "2a43c0cccaad5d7fe75b743a5f1cab1666001814277261fdfc65cac6c0db370f",
+    "public/test-art/manifest.json": "da5a17bac491f6ba78fe9a1c184c3bca717e3bc4937bce6ed5bd360b7446c038",
+    "public/test-art/noto-sc-subset.otf": "db70a2b933f601c644d74ec578f0b595df8b83e68469a38c0a687cfb3ae9e763",
+    "public/test-art/orbit.json": "b8367629e86caf80a2808c0fc0bfaa90191890149afe900cab49dd71903b05e8",
+    "public/test-art/person.svg": "f236a219a8a16d349958dff40d0f553eb5158bb9abf417895dd1ae9635410f9e",
+    "schemas/asset-lock.schema.json": "d9e85c00b9706fbb7b0f79788153f80fa106f98a07bf1c628cafabcb51fdb6b5",
+    "schemas/asset-manifest.schema.json": "5f49a17d39cd7b091c85a5550ba1ba32e7a5e9acff0db03ef272f59983799fa1",
+    "tsconfig.json": "33b8e1252c350f6581417a69d993aa35586a3fa5e51c5567b5bde7a4441b3f1e"
+  },
+  "limitations": [
+    "Technical fixture art; formal art awaits user reference and production artwork",
+    "Schema is experimental; public P1 compatibility contract is pending",
+    "No cross-GitHub assets consumer run; mg-assets repository returned HTTP 404",
+    "No P1–P5 runtime implemented; no audio/subtitle export pipeline claimed by this spike",
+    "Two-bone IK and grip are prototype-only; full pickup/release and chair contact remain P3"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "formatVersion": "0.1.0-p0.1",
+  "packages": [
+    {
+      "packageId": "mg-assets-p0-test",
+      "version": "0.1.0",
+      "manifestSha256": "da5a17bac491f6ba78fe9a1c184c3bca717e3bc4937bce6ed5bd360b7446c038",
+      "files": {
+        "person": "f236a219a8a16d349958dff40d0f553eb5158bb9abf417895dd1ae9635410f9e",
+        "hold": "2a43c0cccaad5d7fe75b743a5f1cab1666001814277261fdfc65cac6c0db370f",
+        "orbit": "b8367629e86caf80a2808c0fc0bfaa90191890149afe900cab49dd71903b05e8",
+        "font": "db70a2b933f601c644d74ec578f0b595df8b83e68469a38c0a687cfb3ae9e763",
+        "font-license": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b"
+      }
+    }
+  ]
+}
