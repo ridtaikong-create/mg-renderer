@@ -18,8 +18,8 @@ try {
       supported:['scene.parent-transform','camera.transform','timeline.linear-step','state.view','asset.layers','asset.actions.rotation','binding.snap'],
       limits:{fps:'integer',actionTiming:'exact fps/duration',binding:'snap only',formalArtApproval:'external'}},null,2));
   } else {
-    if(!documentPath||!values.lock||!values['asset-pack']?.length) throw new RendererError('CLI_ARGUMENT','/','Usage: mg-renderer validate|inspect|render project.json --asset-pack DIR --lock LOCK --out DIR');
-    const config={documentPath,packDirectories:values['asset-pack'],lockPath:values.lock};
+    if(!documentPath) throw new RendererError('CLI_ARGUMENT','/','Usage: mg-renderer validate|inspect|render project.json --asset-pack DIR --lock LOCK --out DIR');
+    const config={documentPath,packDirectories:values['asset-pack']??[],lockPath:values.lock};
     if(command==='validate') {
       const {plan}=await prepareProject(documentPath,config.packDirectories,config.lockPath);
       console.log(JSON.stringify({ok:true,projectId:plan.document.projectId,objectCount:plan.document.objects.length}));
