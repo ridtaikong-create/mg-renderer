@@ -1,0 +1,30 @@
+{
+  "name": "@mg-renderer/p0",
+  "version": "0.0.0-p0.1",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24 <25"},
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "p0:validate": "tsx p0/validate.ts",
+    "p0:render": "tsx p0/render.ts",
+    "p0:verify": "tsx p0/verify.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/lottie": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "ajv": "8.17.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "sharp": "0.34.5",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  }
+}

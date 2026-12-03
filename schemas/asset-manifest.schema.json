@@ -1,0 +1,569 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "packageId",
+    "version",
+    "coordinates",
+    "files",
+    "entries",
+    "license",
+    "attribution"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": "0.1.0-p0.1"
+    },
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+    },
+    "coordinates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "xDirection",
+        "yDirection",
+        "positiveRotation",
+        "viewBox"
+      ],
+      "properties": {
+        "unit": {
+          "const": "design-pixel"
+        },
+        "xDirection": {
+          "const": "right"
+        },
+        "yDirection": {
+          "const": "down"
+        },
+        "positiveRotation": {
+          "const": "clockwise"
+        },
+        "viewBox": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "mime",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$"
+          },
+          "mime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "fileId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "character",
+              "lottie",
+              "font",
+              "image",
+              "action"
+            ]
+          },
+          "fileId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "character": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rig",
+              "layers",
+              "anchors",
+              "views",
+              "actions",
+              "artworkStatus",
+              "reviewEvidence"
+            ],
+            "properties": {
+              "rig": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "version",
+                  "bones"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+                  },
+                  "bones": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "parentId",
+                        "length",
+                        "bind"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "parentId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "length": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "bind": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "position",
+                            "rotation",
+                            "scale",
+                            "pivot"
+                          ],
+                          "properties": {
+                            "position": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "x",
+                                "y"
+                              ],
+                              "properties": {
+                                "x": {
+                                  "type": "number"
+                                },
+                                "y": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "rotation": {
+                              "type": "number"
+                            },
+                            "scale": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "x",
+                                "y"
+                              ],
+                              "properties": {
+                                "x": {
+                                  "type": "number"
+                                },
+                                "y": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "pivot": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "x",
+                                "y"
+                              ],
+                              "properties": {
+                                "x": {
+                                  "type": "number"
+                                },
+                                "y": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "layers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "boneId",
+                    "fileId",
+                    "zIndex",
+                    "transform"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "boneId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "fileId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "zIndex": {
+                      "type": "integer"
+                    },
+                    "transform": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "position",
+                        "rotation",
+                        "scale",
+                        "pivot"
+                      ],
+                      "properties": {
+                        "position": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "rotation": {
+                          "type": "number"
+                        },
+                        "scale": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "pivot": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "anchors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "boneId",
+                    "position",
+                    "rotation",
+                    "purpose"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "boneId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "position": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "rotation": {
+                      "type": "number"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "views": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "layerIds",
+                    "anchorIds",
+                    "mirrorAllowed"
+                  ],
+                  "properties": {
+                    "id": {
+                      "enum": [
+                        "front",
+                        "left",
+                        "right",
+                        "back"
+                      ]
+                    },
+                    "layerIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "anchorIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "mirrorAllowed": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "fileId",
+                    "rigId",
+                    "rigVersion",
+                    "boneIds",
+                    "fps",
+                    "durationFrames",
+                    "rootMotion"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "fileId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "rigId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "rigVersion": {
+                      "type": "string",
+                      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+                    },
+                    "boneIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "fps": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "durationFrames": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "rootMotion": {
+                      "enum": [
+                        "none",
+                        "explicit"
+                      ]
+                    }
+                  }
+                }
+              },
+              "artworkStatus": {
+                "enum": [
+                  "technical-fixture",
+                  "art-approved"
+                ]
+              },
+              "reviewEvidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "character"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "character"
+              ],
+              "properties": {
+                "character": {}
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "character"
+                ],
+                "properties": {
+                  "character": {}
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attribution": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mg-renderer:asset-manifest:0.1.0-p0.1",
+  "title": "Experimental P0 asset manifest"
+}

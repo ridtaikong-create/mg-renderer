@@ -1,0 +1,45 @@
+{
+  "profile": "landscape",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "durationInFrames": 120,
+  "safeArea": {
+    "left": 48,
+    "right": 48,
+    "top": 48,
+    "bottom": 48
+  },
+  "fontSize": 34,
+  "cameraZooms": [
+    1.25,
+    1.8,
+    6
+  ],
+  "shoulder": {
+    "x": 475,
+    "y": 418
+  },
+  "target": {
+    "x": 565,
+    "y": 385,
+    "amplitudeX": 25,
+    "amplitudeY": 55
+  },
+  "captions": [
+    {
+      "from": 0,
+      "to": 60,
+      "text": "安全区内的中文字幕"
+    },
+    {
+      "from": 60,
+      "to": 120,
+      "text": "消息已送达"
+    }
+  ],
+  "bodyPosition": {
+    "x": 356,
+    "y": 300
+  }
+}
