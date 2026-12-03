@@ -41,11 +41,14 @@ document.bindings[0].source.anchor='hand-grip';document.bindings[0].target.ancho
 const nativeLock=JSON.parse(await fs.readFile(path.join(root,'examples/asset-pack.lock.json'),'utf8'));
 const externalLock=JSON.parse(await fs.readFile('assets/assets.lock.json','utf8'));
 await fs.writeFile('assets.lock.json',JSON.stringify({formatVersion:'1.0.0',packages:[...nativeLock.packages,...externalLock.packages]},null,2)+'\n');
+await fs.copyFile(path.join(root,'examples/p1/primitives.json'),'primitives.json');
 await fs.writeFile('director.json',JSON.stringify(document,null,2)+'\n');
 JS
 node run.mjs
 ./node_modules/.bin/mg-renderer validate director.json --asset-pack ./test-art --asset-pack ./assets --lock assets.lock.json
 ./node_modules/.bin/mg-renderer render director.json --asset-pack ./test-art --asset-pack ./assets --lock assets.lock.json --out ./output > render.log 2>&1
+./node_modules/.bin/mg-renderer render primitives.json --out ./primitive-output > primitive-render.log 2>&1
+ffprobe -v error -count_frames -show_streams -of json primitive-output/video.mp4 > primitive-ffprobe.json
 ffprobe -v error -count_frames -show_streams -show_format -of json output/video.mp4 > ffprobe.json
 node --input-type=module - "$renderer_commit" <<'JS'
 import fs from 'node:fs/promises';
@@ -53,7 +56,9 @@ import {createHash} from 'node:crypto';
 const hash=(bytes)=>createHash('sha256').update(bytes).digest('hex');
 const probe=JSON.parse(await fs.readFile('ffprobe.json','utf8'));const stream=probe.streams.find((item)=>item.codec_type==='video');
 if(stream.width!==1080||stream.height!==1920||stream.r_frame_rate!=='30/1'||Number(stream.nb_read_frames)!==120)throw new Error('Consumer media checks failed');
-const report={status:'passed',rendererRepository:'https://github.com/ridtaikong-create/mg-renderer',rendererCommit:process.argv[2],installation:'npm install git+https fixed commit',assetsRepository:'https://github.com/ridtaikong-create/mg-assets',assetsCommit:'83d6e63fd5f96545370b49514e70a94ba85a0189',assetsReview:'PR #1 pending',cleanDirectory:true,originalWorkspaceInputsUsed:false,node:process.version,width:1080,height:1920,fps:30,frames:120,videoSha256:hash(await fs.readFile('output/video.mp4')),consumerLockSha256:hash(await fs.readFile('package-lock.json')),provenance:JSON.parse(await fs.readFile('output/provenance.json','utf8'))};
+const primitive=JSON.parse(await fs.readFile('primitive-ffprobe.json','utf8')).streams[0];
+if(Number(primitive.nb_read_frames)!==3)throw new Error('Asset-free arbitrary duration regression');
+const report={status:'passed',assetFreeRendering:true,primitiveFrames:3,rendererRepository:'https://github.com/ridtaikong-create/mg-renderer',rendererCommit:process.argv[2],installation:'npm install git+https fixed commit',assetsRepository:'https://github.com/ridtaikong-create/mg-assets',assetsCommit:'83d6e63fd5f96545370b49514e70a94ba85a0189',assetsReview:'PR #1 pending',cleanDirectory:true,originalWorkspaceInputsUsed:false,node:process.version,width:1080,height:1920,fps:30,frames:120,videoSha256:hash(await fs.readFile('output/video.mp4')),consumerLockSha256:hash(await fs.readFile('package-lock.json')),provenance:JSON.parse(await fs.readFile('output/provenance.json','utf8'))};
 await fs.writeFile('consumer-report.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 JS
 printf 'Independent consumer completed in %s\n' "$consumer_dir"

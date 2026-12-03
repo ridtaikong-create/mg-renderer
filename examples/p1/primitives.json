@@ -1,0 +1,130 @@
+{
+  "protocolVersion": "1.0.0",
+  "projectId": "asset-free-short-scene",
+  "composition": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationFrames": 3,
+    "background": "#f1e7d6",
+    "safeArea": {
+      "left": 80,
+      "right": 80,
+      "top": 120,
+      "bottom": 180
+    }
+  },
+  "objects": [
+    {
+      "id": "container",
+      "type": "group",
+      "parentId": null,
+      "space": "world",
+      "lifetime": {
+        "from": 0,
+        "to": 3
+      },
+      "transform": {
+        "position": {
+          "x": 100,
+          "y": 300
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotation": 15,
+        "pivot": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "zIndex": 0,
+      "opacity": 0.8,
+      "visible": true,
+      "anchors": [],
+      "state": {},
+      "props": {}
+    },
+    {
+      "id": "tile",
+      "type": "rect",
+      "parentId": "container",
+      "space": "world",
+      "lifetime": {
+        "from": 0,
+        "to": 3
+      },
+      "transform": {
+        "position": {
+          "x": 300,
+          "y": 300
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotation": 0,
+        "pivot": {
+          "x": 140,
+          "y": 90
+        }
+      },
+      "zIndex": 0,
+      "opacity": 1,
+      "visible": true,
+      "anchors": [],
+      "state": {},
+      "props": {
+        "width": 280,
+        "height": 180,
+        "fill": "#287d74",
+        "radius": 20
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "id": "rotate",
+      "target": {
+        "kind": "object",
+        "id": "tile",
+        "path": "/transform/rotation"
+      },
+      "keyframes": [
+        {
+          "frame": 0,
+          "value": 0,
+          "easing": "linear"
+        },
+        {
+          "frame": 3,
+          "value": 90,
+          "easing": "linear"
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "actions": [],
+  "bindings": [],
+  "cameras": [
+    {
+      "id": "camera",
+      "center": {
+        "x": 540,
+        "y": 960
+      },
+      "zoom": 1,
+      "rotation": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "whole",
+      "from": 0,
+      "to": 3,
+      "cameraId": "camera"
+    }
+  ]
+}
