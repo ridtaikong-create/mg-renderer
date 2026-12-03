@@ -56,6 +56,7 @@
     "schemas/director/v1",
     "examples/asset-pack",
     "examples/p1",
-    "docs/asset-contract-v1.md"
+    "docs/asset-contract-v1.md",
+    "examples/asset-pack.lock.json"
   ]
 }
