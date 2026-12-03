@@ -1,0 +1,635 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mg-renderer:assets/v1/manifest.schema.json",
+  "additionalProperties": false,
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "packageId",
+    "version",
+    "coordinates",
+    "files",
+    "entries",
+    "license",
+    "attribution"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "packageId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "coordinates": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "unit",
+        "xDirection",
+        "yDirection",
+        "positiveRotation"
+      ],
+      "properties": {
+        "unit": {
+          "const": "design-pixel",
+          "type": "string"
+        },
+        "xDirection": {
+          "const": "right",
+          "type": "string"
+        },
+        "yDirection": {
+          "const": "down",
+          "type": "string"
+        },
+        "positiveRotation": {
+          "const": "clockwise",
+          "type": "string"
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "patternProperties": {
+        "^(.*)$": {
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "path",
+            "mime",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+              "type": "string"
+            },
+            "mime": {
+              "anyOf": [
+                {
+                  "const": "image/svg+xml",
+                  "type": "string"
+                },
+                {
+                  "const": "image/png",
+                  "type": "string"
+                },
+                {
+                  "const": "font/otf",
+                  "type": "string"
+                }
+              ]
+            },
+            "bytes": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "sha256": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "width": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "height": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "entries": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "width",
+          "height",
+          "rig",
+          "bones",
+          "layers",
+          "anchors",
+          "views",
+          "actions",
+          "artwork"
+        ],
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "const": "character",
+                "type": "string"
+              },
+              {
+                "const": "prop",
+                "type": "string"
+              },
+              {
+                "const": "image",
+                "type": "string"
+              },
+              {
+                "const": "font",
+                "type": "string"
+              }
+            ]
+          },
+          "width": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "height": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "rig": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "id",
+              "version"
+            ],
+            "properties": {
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "version": {
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+                "type": "string"
+              }
+            }
+          },
+          "bones": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "id",
+                "parentId",
+                "length",
+                "transform"
+              ],
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "parentId": {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "length": {
+                  "anyOf": [
+                    {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "transform": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "position",
+                    "scale",
+                    "rotation",
+                    "pivot"
+                  ],
+                  "properties": {
+                    "position": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "scale": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "rotation": {
+                      "type": "number"
+                    },
+                    "pivot": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "id",
+                "fileId",
+                "boneId",
+                "transform",
+                "zIndex",
+                "width",
+                "height"
+              ],
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "fileId": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "boneId": {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "transform": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "position",
+                    "scale",
+                    "rotation",
+                    "pivot"
+                  ],
+                  "properties": {
+                    "position": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "scale": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "rotation": {
+                      "type": "number"
+                    },
+                    "pivot": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                },
+                "zIndex": {
+                  "type": "integer"
+                },
+                "width": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "height": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "sourceRect": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "x",
+                    "y",
+                    "width",
+                    "height"
+                  ],
+                  "properties": {
+                    "x": {
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "y": {
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "width": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "height": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "id",
+                "boneId",
+                "position",
+                "rotation"
+              ],
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "boneId": {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "position": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "rotation": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "id",
+                "layerIds",
+                "mirrorAllowed"
+              ],
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "layerIds": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "mirrorAllowed": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "id",
+                "rigId",
+                "rigVersion",
+                "fps",
+                "durationFrames",
+                "tracks"
+              ],
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "rigId": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "rigVersion": {
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+                  "type": "string"
+                },
+                "fps": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "durationFrames": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "tracks": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "boneId",
+                      "keyframes"
+                    ],
+                    "properties": {
+                      "boneId": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "keyframes": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "additionalProperties": false,
+                          "type": "object",
+                          "required": [
+                            "frame",
+                            "value",
+                            "easing"
+                          ],
+                          "properties": {
+                            "frame": {
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "value": {
+                              "type": "number"
+                            },
+                            "easing": {
+                              "anyOf": [
+                                {
+                                  "const": "linear",
+                                  "type": "string"
+                                },
+                                {
+                                  "const": "step",
+                                  "type": "string"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "artwork": {
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "status",
+              "evidence"
+            ],
+            "properties": {
+              "status": {
+                "anyOf": [
+                  {
+                    "const": "technical-fixture",
+                    "type": "string"
+                  },
+                  {
+                    "const": "unreviewed",
+                    "type": "string"
+                  },
+                  {
+                    "const": "approved",
+                    "type": "string"
+                  }
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "license": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "attribution": {
+      "minLength": 1,
+      "type": "string"
+    }
+  }
+}

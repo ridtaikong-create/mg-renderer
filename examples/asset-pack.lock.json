@@ -1,0 +1,22 @@
+{
+  "formatVersion": "1.0.0",
+  "packages": [
+    {
+      "packageId": "renderer-test-art",
+      "version": "1.0.0",
+      "manifestSha256": "932d5b8aba53370931592a8131223acdaf390eb51ac5f2a0e5a1446c7c003af7",
+      "files": {
+        "torso": "f447cc00ce56c4adc998149fedc20eeaabe91178afeb8735a293c1742a8b7c7d",
+        "legs": "f5cc06e889089bcbe7de83927401bc82c0396a3a6a6f2a2a4bbf45cfdba6a11f",
+        "head-front": "ca507a051ad0c0c092282e6de8d7271d4fdc268703fc93fc16d4ec309cb03168",
+        "head-left": "072f87e77616cb340db281cb89e327175708e6570a170ed4839e94d52ac98b06",
+        "head-back": "408aca5206a0c36027301c62c5f0666f4c5591eae88ba69772859b523ec66b36",
+        "upper": "47fb0258c63c40ef440a34c17c6377ead99ab8d17edf4c82234b7cdf62456f31",
+        "lower": "e07b9f476003b0224156ab07eb0f78ba4febd78c8bba1f0f7bce58393ea80122",
+        "phone": "f8150a3927414877bc4839eb0a92816977100bf8ed3805e65b2edbc1977b6bcb",
+        "paper": "4606ba583062d4e79b8fa6f1c45b354666c1a325e3c48e957309a6a2c144b522",
+        "font": "db70a2b933f601c644d74ec578f0b595df8b83e68469a38c0a687cfb3ae9e763"
+      }
+    }
+  ]
+}

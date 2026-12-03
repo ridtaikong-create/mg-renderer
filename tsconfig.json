@@ -9,7 +9,15 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["p0/**/*.ts", "p0/**/*.tsx"]
+  "include": [
+    "p0/**/*.ts",
+    "p0/**/*.tsx",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "p1/**/*.ts"
+  ]
 }
